@@ -1,0 +1,211 @@
+# =============================================================================
+# FixIt v1.0.0-rc.5 站点参数
+# 主题默认值见 themes/FixIt/hugo.toml，此处只覆盖需要定制的部分。
+# `_merge: deep` 保证未列出的子字段继续继承主题默认值。
+# =============================================================================
+_merge: deep
+
+description: "Ceres's Notes —— 记录前端、Hugo 与工程思考的个人技术博客。"
+keywords: ["前端", "Hugo", "FixIt", "JavaScript", "技术笔记"]
+default_theme: auto
+date_format: "2006-01-02"
+with_site_title: true
+title_delimiter: "-"
+index_with_subtitle: true
+capitalize_titles: false
+
+author:
+  name: "Ceres"
+  email: ""
+  link: "https://github.com/CeresBebop"
+  # 头像占位：把图片放到 assets/images/avatar.png，然后填 "images/avatar.png"
+  avatar: ""
+
+license: '<a rel="license external nofollow noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a>'
+
+# -----------------------------------------------------------------------------
+# 文章页增强（全部为 FixIt 原生能力）
+# -----------------------------------------------------------------------------
+word_count: true
+reading_time: true
+show_lastmod: true
+twemoji: false
+lightgallery: false
+back_to_top:
+  enable: true
+  scrollpercent: true
+reading_progress:
+  enable: true
+codeblock:
+  wrapper: true
+  mode: mac              # classic / mac / simple
+  copyable: true         # 代码块一键复制
+  line_nos_toggler: true # 行号显示/隐藏开关
+  line_wrap_toggler: true
+  shadow: hover
+toc:
+  enable: true
+  keep_static: false
+  auto: true
+  position: end
+  start_level: 2
+  end_level: 6
+post_link:
+  markdown: true
+  source: false          # 未配置 git_info.repo，先关闭避免无效链接
+  edit: false
+  report: false
+
+# -----------------------------------------------------------------------------
+# 技术写作扩展：KaTeX / Mermaid
+# -----------------------------------------------------------------------------
+math:
+  enable: true
+  type: katex
+  katex:
+    copy_tex: true
+    throw_on_error: false
+mermaid:
+  wrapper: true
+  themes: ["default", "dark"]   # 自动适配亮/暗模式
+  security_level: loose
+  look: classic
+
+# -----------------------------------------------------------------------------
+# 站内搜索：FixIt 原生 fuse 本地搜索（无需第三方 API Key）
+# FixIt 的 `search` 输出格式生成 search.json，即原生 JSON 索引。
+# -----------------------------------------------------------------------------
+search:
+  enable: true
+  type: fuse
+  content_length: 4000
+  placeholder: "搜索文章…"
+  max_result_length: 10
+  snippet_length: 30
+  highlight_tag: em
+
+# -----------------------------------------------------------------------------
+# 评论：Giscus 占位。填好 repo / repo_id / category_id 后，
+# 把 comment.enable 与 comment.giscus.enable 一起改为 true。
+# -----------------------------------------------------------------------------
+comment:
+  enable: false
+  giscus:
+    enable: false
+    repo: ""            # 例如 CeresBebop/blog-comments
+    repo_id: ""         # Giscus 生成的 repository ID
+    category: "Comments"
+    category_id: ""     # Giscus 生成的 category ID
+    mapping: "pathname"
+    origin: "https://giscus.app"
+    strict: "0"
+    reactions_enabled: "1"
+    emit_metadata: "0"
+    input_position: "bottom"
+    lang: "zh-CN"
+    light_theme: "light"
+    dark_theme: "dark"
+    lazy_load: true
+
+# -----------------------------------------------------------------------------
+# 轻量级统计占位（Cloudflare Web Analytics / Umami）
+# -----------------------------------------------------------------------------
+analytics:
+  enable: false
+  cloudflare:
+    token: ""           # Cloudflare Web Analytics token
+  umami:
+    data_website_id: ""
+    src: ""
+    data_host_url: ""
+    data_domains: ""
+
+# -----------------------------------------------------------------------------
+# 首页：简洁 Profile + 最近文章
+# -----------------------------------------------------------------------------
+home:
+  profile:
+    enable: true
+    only_first_page: true
+    avatar_url: ""      # 占位：assets/images/avatar.png
+    title: "Ceres"
+    subtitle: "前端工程师 · 写代码，也写生活"
+    typeit: true
+    social: true
+    disclaimer: ""
+    contribution: false
+    fullscreen: false
+  posts:
+    enable: true
+    paginate: 6
+    image_preview: false  # 未放封面图先关闭；放好图后可改 true
+    columns: 1
+
+# -----------------------------------------------------------------------------
+# 社交链接
+# -----------------------------------------------------------------------------
+social:
+  GitHub: "https://github.com/CeresBebop"
+  Email: "mailto:salvetev3ritas@gmail.com"
+  RSS: true
+
+# -----------------------------------------------------------------------------
+# SEO / Feed：完整全文 RSS
+# -----------------------------------------------------------------------------
+seo:
+  cover: ""             # 默认封面占位：放 static/images/cover.png 后填 "/images/cover.png"
+  images: []
+feed:
+  limit: -1
+  full_text: true
+
+# -----------------------------------------------------------------------------
+# 分页与归档
+# -----------------------------------------------------------------------------
+archives:
+  paginate: 20
+section:
+  paginate: 20
+list:
+  paginate: 20
+recently_updated:
+  archives: true
+  section: true
+  list: true
+  days: 30
+  max_count: 10
+
+# -----------------------------------------------------------------------------
+# 页脚
+# -----------------------------------------------------------------------------
+footer:
+  enable: true
+  since: "2026"
+  author: true
+  copyright: true
+  license: "CC BY-NC-SA 4.0"
+  powered:
+    enable: true
+
+# -----------------------------------------------------------------------------
+# 中文排版（FixIt 原生 PanguJS）
+# -----------------------------------------------------------------------------
+pangu:
+  enable: true
+  selector: "article"
+
+# -----------------------------------------------------------------------------
+# Favicon / PWA 占位：放好图片前关闭图标链接，避免控制台 404。
+# -----------------------------------------------------------------------------
+app:
+  pwa: false
+  no_favicon: true
+  svg_favicon: ""
+  icons: []
+
+# -----------------------------------------------------------------------------
+# FixIt 原生扩展位：自定义 head（输出 noindex）
+# -----------------------------------------------------------------------------
+custom_partials:
+  head:
+    - custom/robots-noindex.html

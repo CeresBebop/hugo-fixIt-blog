@@ -1,0 +1,19 @@
+{{- /*
+  FixIt 原生扩展位：params.custom_partials.head。
+  为搜索页、归档页、分类/标签等非正文索引页输出 noindex；不修改主题源码。
+*/ -}}
+{{- $noIndex := false -}}
+{{- $p := .RelPermalink -}}
+{{- if and (eq .Kind "home") (ne $p "/") -}}
+  {{- $noIndex = true -}}
+{{- end -}}
+{{- if in (slice "section" "taxonomy" "term") .Kind -}}
+  {{- $noIndex = true -}}
+{{- end -}}
+{{- if and (eq .Kind "page") (in (slice "search" "friends") .Layout) -}}
+  {{- $noIndex = true -}}
+{{- end -}}
+{{- /* 页面 frontmatter 已设置 robots 时，主题已输出 meta，这里不重复输出 */ -}}
+{{- if and $noIndex (not (isset .Params "robots")) -}}
+  <meta name="robots" content="noindex, nofollow" />
+{{- end -}}

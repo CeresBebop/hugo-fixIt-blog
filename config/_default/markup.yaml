@@ -1,0 +1,43 @@
+# -----------------------------------------------------------------------------
+# Markdown 渲染：Chroma 代码高亮 + Goldmark（允许少量内嵌 HTML）
+# -----------------------------------------------------------------------------
+_merge: deep
+
+highlight:
+  codeFences: true
+  noClasses: false       # 使用 Chroma class，配合 FixIt 亮/暗配色
+  guessSyntax: true
+  lineNos: true
+  lineNumbersInTable: true
+  anchorLineNos: false
+
+goldmark:
+  renderer:
+    unsafe: true         # 允许 <details>、<kbd> 等少量内嵌 HTML
+    hardWraps: false
+    xhtml: false
+  extensions:
+    definitionList: true
+    footnote: true
+    linkify: true
+    strikethrough: false
+    table: true
+    taskList: true
+    typographer: true
+    passthrough:
+      enable: true       # KaTeX 数学公式定界符
+      delimiters:
+        block:
+          - ['\[', '\]']
+          - ['$$', '$$']
+        inline:
+          - ['\(', '\)']
+          - ['$', '$']
+  parser:
+    attribute:
+      block: true
+      title: true
+
+tableOfContents:
+  startLevel: 2
+  endLevel: 6

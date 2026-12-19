@@ -1,0 +1,4 @@
+# Cloudflare Pages 配置；实际构建命令见 .github/workflows/deploy.yml
+name = "hugo-fixit-blog"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-19"

@@ -1,0 +1,33 @@
+# =============================================================================
+# Hugo 站点根配置 —— 统一使用 config/_default/ 多文件 YAML 结构
+# 实测环境：Hugo extended v0.172.4 + FixIt v1.0.0-rc.5 + Dart Sass 2.1.0
+# =============================================================================
+_merge: deep
+
+title: "Ceres's Notes"
+baseURL: "https://blog.example.com/"
+
+# -----------------------------------------------------------------------------
+# 语言设置
+# 注意：`languageCode: zh-cn` 自 Hugo v0.158.0 起已弃用，当前等价字段是
+# `locale`（BCP 47 语言标签）+ `label`（显示名称）。这里使用现行字段，语义一致。
+# -----------------------------------------------------------------------------
+defaultContentLanguage: zh-cn
+locale: zh-CN
+label: 简体中文
+hasCJKLanguage: true          # 修正中文字数与阅读时间统计
+timeZone: Asia/Shanghai
+titleCaseStyle: none          # 中文标题不做英文式首字母大写
+capitalizeListTitles: false
+
+# -----------------------------------------------------------------------------
+# SEO / 生成
+# -----------------------------------------------------------------------------
+copyright: "© 2026 Ceres. All rights reserved."
+enableRobotsTXT: true
+enableGitInfo: false          # 使用 frontmatter 的 date/lastmod，构建可复现
+enableEmoji: true
+mainSections: [posts]
+
+# 主题通过 git submodule 引入；严禁直接修改 themes/FixIt 内的任何文件。
+theme: [FixIt]

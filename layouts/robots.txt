@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /search/
+Disallow: /archives/
+Disallow: /categories/
+Disallow: /tags/
+Disallow: /offline/
+Disallow: /link/
+Disallow: /page/
+
+Sitemap: https://blog.example.com/sitemap.xml

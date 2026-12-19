@@ -1,0 +1,11 @@
+# FixIt 原生输出格式：
+# - `search` -> search.json（JSON 本地搜索索引，等价于通用 JSON 输出）
+# - `archives` -> /archives/index.html
+# - `rss` -> 全文 RSS
+_merge: deep
+
+home: ["html", "rss", "archives", "search", "offline", "manifest", "link"]
+page: ["html", "markdown"]
+section: ["html", "rss"]
+taxonomy: ["html"]
+term: ["html", "rss"]
